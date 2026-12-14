@@ -1,0 +1,69 @@
+# staging-lib
+
+staging-lib is staging's test publisher: a small library released
+through timber, for the follow suites' test drives. On staging, the
+publisher test drive holds it: a fix merged here publishes a new version
+through timber, beta takes it, and stable moves when the suite's own
+member says yes. staging-app, staging's test follower, pins it on stable
+through headwater, and the follow suite proves that the pin moves with
+stable and moves back when stable does. Nothing here is any member's, so
+a reset costs nothing.
+
+The repository holds its seed alone: the merge queue, flume's binding,
+the toolchain and OpenSpec. The library's source (`src/`), its timber
+policy (`.config/timber.toml`) and its release workflow
+(`.github/workflows/release.yml`) come as the planner's chores, through
+sluice.
+
+## The design
+
+The design is part 9 of `design/research/2026-12-09-how-a-drive-shares-its-releases-with-another.html` in boomdrivedev/blueprints, "Every drive
+on production; staging holds test drives". Its section "The first test
+drives" says what the publisher's suite proves, and "The pair's
+settings" gives this repository's `.config/timber.toml`, with the
+follower's settings beside it. It rests on the claims
+`every-drive-lives-on-production-and-staging-holds-test-drives` and
+`staging-test-drives-hold-no-data-a-member-keeps`, in Boom. Where this
+repository and the design disagree, the design wins: a part of it that
+no longer holds changes there first, never worked around here.
+
+## Specs
+
+`openspec/specs/` changes only through an OpenSpec change: a proposal,
+a delta spec, and tasks, validated with `openspec validate --strict`
+and archived with `openspec archive`, so the spec reconciles. This
+holds for a fix or a chore too. Never edit a spec file directly.
+
+## Checks
+
+Every tool runs through the shell, one command at a time:
+`devenv shell -- <command>`. moon runs the checks, tagged by layer
+(`.moon/workspace.yml`). `.config/sluice.toml` requires `#check-static`
+alone of main and every `bolt/*`, for the projects a candidate affects,
+in a sandbox that reaches nothing past the host: no test runs in a gate
+(the user, 2026-12-03). The layer `check-fast` is for agents and people
+to run by hand:
+
+| tag | what | who requires it |
+|---|---|---|
+| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) | main and `bolt/*` |
+| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive | no gate |
+
+The one project is `root`. The library's code joins as a moon project
+of its own, with a task per check, format, lint, typecheck and test,
+each tagged `check-fast`, and its format, lint and typecheck tagged
+`check-static` too. A `check-static` task runs with no network, from
+what the devenv shell fetched outside the gate. `devenv shell -- moon
+run :#check-static` runs what the gate requires, `devenv shell -- moon
+run :#check-fast` the fast layer, and `sluice exec main -- moon run
+<project>:<task>` runs a task under sluice's bound on this host.
+
+flume launches staging-lib's work (`.config/flume.toml`): plain git
+worktrees, OpenSpec changes, landed through sluice.
+
+## Commits
+
+Stage by pathspec and commit the paths you wrote: `git add <paths>`,
+then `git commit -m "<subject>" -- <paths>`. Never `-a`, never `add .`.
+Conventional Commits subjects, scope the part of the tree touched; the
+commit-msg hook refuses any other.
