@@ -1,0 +1,134 @@
+# staging-lib on GitHub: each push to main is published by timber, whose
+# publish refuses a head that sluice has not landed, and then followed,
+# moving each channel that follows each publish, as crew's release.yml
+# does. Nothing here makes a version, a tag or a release of its own:
+# timber's publish names each version of the component staging-lib under
+# .config/timber.toml, from the Conventional Commits since the last tag,
+# renders its notes with git-cliff's default template, tags the landed
+# commit v<x.y.z> and records it in the drive's store. staging-lib's gate
+# is sluice (.config/sluice.toml), which runs its checks on the host
+# before anything reaches main, so nothing here builds or tests, and no
+# job checks the commits' convention: the commit-msg hook does, and a
+# commit that skipped it makes no version.
+name: release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # timber's publish of the pushed commit, then its follow. Whether sluice
+  # landed the head is timber's to judge: its landing seam reads sluice's
+  # log of main on origin, and the publish refuses a head that is no
+  # landing, so no step reads a trailer of the head. timber signs as
+  # `main`, this job's workflow identity, which .config/timber.toml's
+  # [signers.main] names, through its ID token: the only job granted one.
+  # The records go to the drive's timber store, the drive the repository's
+  # variable TIMBER_DRIVE names, the publisher test drive, at the cloud the
+  # variable TIMBER_CLOUD names, staging's, reached by the sync token the
+  # cloud trades for the job's identity; timber's cloud, production's,
+  # where TIMBER_CLOUD is unset. The bytes go to GitHub's registry, under
+  # the root the variable TIMBER_REGISTRY names, reached by the job's own
+  # GITHUB_TOKEN, granted packages: write, which timber reads from
+  # Docker's configuration at each use. GitHub makes that token for the
+  # job and ends it with the job, so the job holds no host key and no
+  # stored token. One run at a time, none cancelled, so each version is
+  # derived from the one before it.
+  publish:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      packages: write
+    concurrency:
+      group: timber-publish
+      cancel-in-progress: false
+    steps:
+      # Every commit and tag, so timber reads the last version, and the
+      # checkout's credentials kept, which timber pushes the version's tag
+      # through.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: true
+
+      # Nix, with the family's cache, which serves the timber the step
+      # below runs.
+      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b # v31.11.3
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+          extra_nix_config: |
+            extra-substituters = https://boomdrive.cachix.org
+            extra-trusted-public-keys = boomdrive.cachix.org-1:vHLgmasPg2jKqkvPXWOOrYzspoGL2xxsW4fAuHBtiag=
+
+      # proto, and then the moon that .prototools pins, which timber's
+      # build seam reads the component's build through. The action
+      # installs no tool of .prototools by itself, so no Rust, which
+      # nothing of the publish runs, the component having no outputs. It
+      # puts proto's shims first on PATH, so moon runs at the pin. Pinned
+      # by commit, as boomdrive's and crew's publish jobs pin it, since
+      # this job holds the ID token and packages: write.
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
+
+      - name: Install the moon .prototools pins
+        run: proto install moon
+
+      # The registry's login: docker login writes the job's GITHUB_TOKEN
+      # for ghcr.io alone under auths in Docker's configuration, which
+      # timber's registry profile reads at each request the registry
+      # challenges, and keeps nowhere.
+      - name: Log in to GitHub's registry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<<"$GITHUB_TOKEN"
+
+      # The publish, then the follow of the version it named. Where the
+      # publish fails, its refusal of a head that did not land among its
+      # failures, the step prints the JSON answer timber wrote and ends
+      # with timber's own exit code; the follow writes its answer to the
+      # log itself, and its failure ends the step with its exit code.
+      # timber is the one that boomdrive's release v0.59.3 pins, run from
+      # that release's commit, as crew runs the timber its flake.lock pins
+      # through boomdrive: staging-lib has no flake to lock it with, and
+      # timber-action has no release yet that installs a timber. A later
+      # boomdrive release moves this pin.
+      - name: Publish the head and follow its version
+        env:
+          TIMBER_CLOUD: ${{ vars.TIMBER_CLOUD }}
+          TIMBER_DRIVE: ${{ vars.TIMBER_DRIVE }}
+          TIMBER_REGISTRY: ${{ vars.TIMBER_REGISTRY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$HOME/.config/timber"
+          cat >"$HOME/.config/timber/config.toml" <<EOF
+          [store]
+          registry = "$TIMBER_REGISTRY"
+
+          [landing]
+          branch = { remote = "origin" }
+
+          [signing]
+          signer = "main"
+          workflow = "github-actions"
+          EOF
+          timber() { nix run github:boomdrivedev/boomdrive/b6f8f1a7259732e0ea7771707c5985af6ae71e3e#timber -- "$@"; }
+          published=0
+          timber publish "$GITHUB_SHA" --json >"$RUNNER_TEMP/published.json" || published=$?
+          if [ "$published" -ne 0 ]; then
+            cat "$RUNNER_TEMP/published.json"
+            exit "$published"
+          fi
+          version=$(jq -r '[.value.components[]? | select(.component == "staging-lib") | .value.version // empty] | first // empty' "$RUNNER_TEMP/published.json")
+          if [ -z "$version" ]; then
+            echo "timber's publish of $GITHUB_SHA named no version of staging-lib"
+            exit 0
+          fi
+          timber follow --component staging-lib "$version"

@@ -1,0 +1,10 @@
+# The Rust that rustup runs anywhere in this tree: the version .prototools
+# pins, with the tools the library's checks run, clippy and rustfmt,
+# installed by devenv.nix's staging-lib:proto:install task on entering the
+# shell. Without it a tool the pinned toolchain lacks is not installed, or
+# is found further along PATH in rustup's default toolchain, at whatever
+# version that host has.
+[toolchain]
+channel = "1.99.1"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

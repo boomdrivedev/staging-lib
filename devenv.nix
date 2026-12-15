@@ -77,12 +77,15 @@ let
   );
 in
 {
-  # The system tools are this file's, pinned by devenv.lock; moon is
-  # .prototools', installed by the staging-lib:proto:install task on entering the
-  # shell and activated by enterShell. OpenSpec is the release pinned above,
-  # never the host's. A language toolchain joins when staging-lib's code does.
+  # The system tools are this file's, pinned by devenv.lock; moon and Rust
+  # are .prototools', installed by the staging-lib:proto:install task on
+  # entering the shell and activated by enterShell. OpenSpec is the release
+  # pinned above, never the host's. rustup is on PATH so that proto's Rust
+  # installs through it, rather than fetching rustup's installer, which
+  # writes to the user's shell profile.
   packages = [
     pkgs.git
+    pkgs.rustup
     proto
     openspec
   ];
@@ -112,12 +115,15 @@ in
   '';
 
   # The versions .prototools lists, installed on entering the shell, before
-  # enterShell activates them. A task, not part of enterShell: the script
-  # `devenv print-dev-env` prints holds enterShell and none of the tasks, so
-  # a check run sourcing it never installs.
+  # enterShell activates them. Rust is rustup's first, with the components
+  # rust-toolchain.toml names, clippy and rustfmt, which the library's checks
+  # run: proto's own install of it leaves them out. A task, not part of
+  # enterShell: the script `devenv print-dev-env` prints holds enterShell and
+  # none of the tasks, so a check run sourcing it never installs.
   tasks."staging-lib:proto:install" = {
     exec = ''
       cd "$(${lib.getExe pkgs.git} rev-parse --show-toplevel)"
+      ${pkgs.rustup}/bin/rustup toolchain install
       ${protoHome}
       ${proto}/bin/proto install --config-mode upwards
     '';

@@ -9,11 +9,13 @@ through headwater, and the follow suite proves that the pin moves with
 stable and moves back when stable does. Nothing here is any member's, so
 a reset costs nothing.
 
-The repository holds its seed alone: the merge queue, flume's binding,
-the toolchain and OpenSpec. The library's source (`src/`), its timber
-policy (`.config/timber.toml`) and its release workflow
-(`.github/workflows/release.yml`) come as the planner's chores, through
-sluice.
+The repository holds its seed, the merge queue, flume's binding, the
+toolchain and OpenSpec, and the library: one Rust crate under `src/`,
+its own moon project `staging-lib`, naming no version of its own. Its
+timber policy (`.config/timber.toml`) makes every file under `src/` the
+component `staging-lib`, and its release workflow
+(`.github/workflows/release.yml`) publishes each landing on main through
+timber, signed as `main`, then follows it.
 
 ## The design
 
@@ -46,14 +48,16 @@ to run by hand:
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) | main and `bolt/*` |
-| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive | no gate |
+| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts); the library's format (rustfmt), lint (clippy) and typecheck (cargo check) | main and `bolt/*` |
+| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive; the library's tests | no gate |
 
-The one project is `root`. The library's code joins as a moon project
-of its own, with a task per check, format, lint, typecheck and test,
-each tagged `check-fast`, and its format, lint and typecheck tagged
-`check-static` too. A `check-static` task runs with no network, from
-what the devenv shell fetched outside the gate. `devenv shell -- moon
+The projects are `root`, what spans the tree, and `staging-lib`, the
+library under `src/`, with the Rust that `.prototools` and
+`rust-toolchain.toml` pin. Each has a task per check, each tagged
+`check-fast`, and its format, lint and typecheck tagged `check-static`
+too. A `check-static` task runs with no network, from what the devenv
+shell fetched outside the gate: cargo runs `--offline` and `--locked`,
+and the crate has no dependency. `devenv shell -- moon
 run :#check-static` runs what the gate requires, `devenv shell -- moon
 run :#check-fast` the fast layer, and `sluice exec main -- moon run
 <project>:<task>` runs a task under sluice's bound on this host.

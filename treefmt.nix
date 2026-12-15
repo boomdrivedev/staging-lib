@@ -9,8 +9,12 @@ _: {
     # specs are kept by their writers, and no task reads one for its words
     # or its form.
     "*.md"
-    # Written by devenv in its own layout.
+    # Written by devenv and cargo in their own layouts.
     "*.lock"
+    # Rust, all of it the library's under src/: staging-lib:format checks
+    # it with the rustfmt that rust-toolchain.toml pins, a release that
+    # nixpkgs' rustfmt is not.
+    "*.rs"
     # Lists in gitignore syntax.
     ".gitignore"
     # Empty markers that keep OpenSpec's empty directories in the tree.
