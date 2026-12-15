@@ -8,3 +8,6 @@ devenv.local.nix
 .moon/cache/
 /result
 .DS_Store
+
+# cargo's build directory for the library (src/)
+/src/target/

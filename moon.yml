@@ -20,6 +20,7 @@ tasks:
       - '!/result'
       - '!/result/**'
       - '!/**/.DS_Store'
+      - '!/src/target/**'
       - '/devenv.nix'
       - '/devenv.lock'
     tags: [check-fast, check-static]

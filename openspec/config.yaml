@@ -4,8 +4,12 @@ context: |
   staging-lib is staging's test publisher: a small library released
   through timber, for the follow suites' test drives. On staging, the
   publisher test drive holds it; staging-app, staging's test follower,
-  pins it on stable through headwater. The repository holds its seed
-  alone: the merge queue, flume's binding, the toolchain and OpenSpec.
+  pins it on stable through headwater. The repository holds its seed,
+  the merge queue, flume's binding, the toolchain and OpenSpec, and the
+  library: one Rust crate under src/, the moon project staging-lib,
+  which timber publishes as the component staging-lib
+  (.config/timber.toml) from main's release workflow
+  (.github/workflows/release.yml).
 
   The design is part 9 of
   design/research/2026-12-09-how-a-drive-shares-its-releases-with-another.html
@@ -17,8 +21,9 @@ context: |
   repository and the design disagree, the design wins: a part of it that
   no longer holds changes there first, never worked around here.
 
-  Stack: devenv for the shell, moon (through proto) for the checks and
-  treefmt for formatting. Every tool runs through the shell, one command
+  Stack: devenv for the shell, moon (through proto) for the checks,
+  Rust (through proto and rustup, rust-toolchain.toml) for the library
+  and treefmt for formatting. Every tool runs through the shell, one command
   at a time: devenv shell -- <command>. Each check is a moon task tagged
   with its layer; CLAUDE.md names the layers. sluice gates every merge
   into a bolt and onto main on the tasks tagged check-static alone, each

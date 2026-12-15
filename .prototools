@@ -1,5 +1,8 @@
 # The application tools, installed by proto and activated by the devenv
-# shell: moon itself. A language toolchain joins it when staging-lib's code
-# does (.moon/toolchains.yml reads the pins). The system tools, proto
-# among them, are devenv.nix's.
+# shell: moon itself, and the Rust that the library under src/ is built
+# and checked with (.moon/toolchains.yml reads the pin, and
+# rust-toolchain.toml names the same channel with the components the
+# checks run). The system tools, proto and rustup among them, are
+# devenv.nix's.
 moon = "2.6.1"
+rust = "1.99.1"
