@@ -5,12 +5,16 @@
 //! pins, never what the library answers, so a fix merged here only has to
 //! change a file under src/ for timber to publish a version.
 
-/// The greeting staging-lib gives `name`.
+/// The greeting staging-lib gives `name`. An empty name is left out,
+/// with its commas: `greeting("")` is `"Hello from staging-lib."`.
 ///
 /// ```
 /// assert_eq!(staging_lib::greeting("staging-app"), "Hello, staging-app, from staging-lib.");
 /// ```
 pub fn greeting(name: &str) -> String {
+    if name.is_empty() {
+        return "Hello from staging-lib.".to_string();
+    }
     format!("Hello, {name}, from staging-lib.")
 }
 
@@ -25,6 +29,6 @@ mod tests {
 
     #[test]
     fn greets_an_empty_name() {
-        assert_eq!(greeting(""), "Hello, , from staging-lib.");
+        assert_eq!(greeting(""), "Hello from staging-lib.");
     }
 }
