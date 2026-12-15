@@ -1,0 +1,18 @@
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:04Z","event":"submitted","id":1,"head":"c156be81d630e0b6cebe9de0d89b136819e7599f"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:06Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:08Z","event":"opened","combination":"179a263f48447b00296864f4af620e72dc96876f","run":0}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:08Z","event":"claimed","combination":"179a263f48447b00296864f4af620e72dc96876f","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:08Z","event":"testing","combination":"179a263f48447b00296864f4af620e72dc96876f","submissions":[1],"place":"sluice/try/bolt/staging-lib-is-the-test-publisher/1"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:22Z","event":"running","combination":"179a263f48447b00296864f4af620e72dc96876f","run":0}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"replayed","combination":"179a263f48447b00296864f4af620e72dc96876f","task":"root:format","hash":"7abdce73d005aab65606d09095fe487afbca953bd0bd169c8d96f2ad4d5f6964","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"replayed","combination":"179a263f48447b00296864f4af620e72dc96876f","task":"staging-lib:format","hash":"ad5d5fe760e3acad381a5809a9fac019b6aca88b1ef795a11e72b3f9633f130b","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"replayed","combination":"179a263f48447b00296864f4af620e72dc96876f","task":"staging-lib:lint","hash":"3bf42d22e0c545d5a4cc7490213bc488d961930f0e5712492a3db619b527be94","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"replayed","combination":"179a263f48447b00296864f4af620e72dc96876f","task":"staging-lib:typecheck","hash":"480eec860989ec37b7405988a85604dc3b691741984c6aeb4d944d4e40a7955f","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"detail","combination":"179a263f48447b00296864f4af620e72dc96876f","detail":{"took_ms":22,"estimate_ms":541,"changed":["devenv.nix",".moon/workspace.yml",".gitignore",".github/workflows/release.yml","src/Cargo.lock",".moon/toolchains.yml","src/moon.yml",".config/timber.toml","CLAUDE.md","openspec/config.yaml","moon.yml","rust-toolchain.toml",".prototools","src/lib.rs","treefmt.nix","src/Cargo.toml"]}}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"ended","combination":"179a263f48447b00296864f4af620e72dc96876f","run":0}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"result","combination":"179a263f48447b00296864f4af620e72dc96876f","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:25Z","event":"landing","ids":[1],"from":"00a469bf5915275cd5eff088dcfa7738550cc42d","to":"b467ef3cd0ca3cd4828c1294d9b1de7997f3095e"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:29Z","event":"released","place":"sluice/try/bolt/staging-lib-is-the-test-publisher/1"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:29Z","event":"closed","combination":"179a263f48447b00296864f4af620e72dc96876f","run":0}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:31Z","event":"landed","ids":[1],"to":"b467ef3cd0ca3cd4828c1294d9b1de7997f3095e"}
+{"schema":"sluice/log@1","at":"2026-12-15T10:18:33Z","event":"pending","id":1,"notification":"1:landed","why":"no session recorded"}

@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 1,
+  "branch": "bolt/staging-lib-is-the-test-publisher",
+  "head": "c156be81d630e0b6cebe9de0d89b136819e7599f",
+  "from": {
+    "agent": "chore/staging-lib-publishes-through-timber",
+    "worktree": "chore/staging-lib-publishes-through-timber",
+    "path": "/Users/chuck/.local/share/flume/places/a0e32b35aefd/chore--staging-lib-publishes-through-timber",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-15T10:18:04Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "179a263f48447b00296864f4af620e72dc96876f",
+    "on": "00a469bf5915275cd5eff088dcfa7738550cc42d",
+    "submissions": [
+      1
+    ]
+  },
+  "result": "passed",
+  "landed_as": "b467ef3cd0ca3cd4828c1294d9b1de7997f3095e",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 18000,
+  "span": "00-f0e109cd144c109790ee4749439ed97b-43d4e74ef2be5c6c-01"
+}

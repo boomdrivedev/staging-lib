@@ -1,0 +1,23 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/staging-lib-is-the-test-publisher",
+  "log": "sluice/log@1",
+  "base": "b467ef3cd0ca3cd4828c1294d9b1de7997f3095e",
+  "verified": true,
+  "covered_by": {
+    "at": "b467ef3cd0ca3cd4828c1294d9b1de7997f3095e",
+    "result": "passed",
+    "ran": 0,
+    "replayed": 4
+  },
+  "window": 2,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "b467ef3cd0ca3cd4828c1294d9b1de7997f3095e",
+  "kept": "2026-12-15T10:18:33Z"
+}
