@@ -1,0 +1,20 @@
+# staging-lib, staging's test publisher: the one crate timber publishes
+# as the component staging-lib (.config/timber.toml), every file of it
+# under src/, so each landing that changes it is a version and no other
+# landing makes one. The crate names no version: timber's publish names
+# each version from the Conventional Commits since the last tag, and tags
+# the landed commit v<x.y.z>, so no file of the tree carries one, and
+# cargo writes 0.0.0 in Cargo.lock for a crate that names none. A
+# follower takes it as a git dependency at a tag, which cargo finds here
+# by its name, so it is published to no registry.
+[package]
+name = "staging-lib"
+edition = "2024"
+rust-version = "1.99.1"
+publish = false
+description = "Staging's test publisher: a small library released through timber, for the follow suites' test drives"
+repository = "https://github.com/boomdrivedev/staging-lib"
+
+[lib]
+name = "staging_lib"
+path = "lib.rs"

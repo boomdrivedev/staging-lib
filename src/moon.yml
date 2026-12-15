@@ -1,0 +1,39 @@
+$schema: 'https://moonrepo.dev/schemas/project.json'
+
+# staging-lib, the library timber publishes as the component staging-lib
+# (.config/timber.toml): one crate, its manifest, its lock and its Rust,
+# with the Rust that .prototools and rust-toolchain.toml pin. Each check is
+# one task, run from this folder, cargo reaching no network and changing
+# no lock (--offline, --locked), so a check-static task runs in the gate's
+# sandbox from what the devenv shell fetched outside it. The crate has no
+# dependency, so nothing is fetched at all. cargo builds under target/,
+# which git ignores and no input names.
+language: 'rust'
+layer: 'library'
+
+fileGroups:
+  sources: ['**/*.rs', '!target/**']
+  manifest: ['Cargo.toml', 'Cargo.lock']
+  pins: ['/.prototools', '/rust-toolchain.toml', '/devenv.nix', '/devenv.lock']
+
+tasks:
+  # rustfmt's layout of every file of the crate, writing nothing.
+  format:
+    command: 'cargo fmt --check'
+    inputs: ['@group(sources)', '@group(manifest)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # clippy over the library and its tests, every warning an error.
+  lint:
+    command: 'cargo clippy --all-targets --locked --offline -- -D warnings'
+    inputs: ['@group(sources)', '@group(manifest)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # The library and its tests type-check, with nothing run.
+  typecheck:
+    command: 'cargo check --all-targets --locked --offline'
+    inputs: ['@group(sources)', '@group(manifest)', '@group(pins)']
+    tags: [check-fast, check-static]
+  # The unit tests and the doc tests.
+  test:
+    command: 'cargo test --locked --offline'
+    inputs: ['@group(sources)', '@group(manifest)', '@group(pins)']
+    tags: [check-fast]
