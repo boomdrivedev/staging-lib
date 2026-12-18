@@ -13,9 +13,13 @@ The repository holds its seed, the merge queue, flume's binding, the
 toolchain and OpenSpec, and the library: one Rust crate under `src/`,
 its own moon project `staging-lib`, naming no version of its own. Its
 timber policy (`.config/timber.toml`) makes every file under `src/` the
-component `staging-lib`, and its release workflow
-(`.github/workflows/release.yml`) publishes each landing on main through
-timber, signed as `main`, then follows it.
+component `staging-lib`, and timber's one workflow
+(`.github/workflows/timber.yml`), which `timber init actions` writes
+from that policy, publishes each landing on main by one step of timber's
+action, signed as `main`, then follows it. sluice's pool,
+`.github/workflows/sluice.yml` and `sluice-pr.yml`, is the only other
+workflow; no workflow builds, tests or installs a tool of the family
+itself.
 
 ## The design
 

@@ -8,8 +8,10 @@ context: |
   the merge queue, flume's binding, the toolchain and OpenSpec, and the
   library: one Rust crate under src/, the moon project staging-lib,
   which timber publishes as the component staging-lib
-  (.config/timber.toml) from main's release workflow
-  (.github/workflows/release.yml).
+  (.config/timber.toml) from timber's one workflow
+  (.github/workflows/timber.yml), which timber init actions writes.
+  sluice's pool, .github/workflows/sluice.yml and sluice-pr.yml, is the
+  only other workflow.
 
   The design is part 9 of
   design/research/2026-12-09-how-a-drive-shares-its-releases-with-another.html

@@ -3,8 +3,10 @@
 # part 9 of design/research/2026-12-09-how-a-drive-shares-its-releases-with-another
 # in boomdrivedev/blueprints. timber's publish names, tags and records
 # each version of the library from this policy, and nothing of the tree or
-# its workflows does. main's workflow, .github/workflows/release.yml,
-# publishes each landing and then follows it.
+# its workflows does. timber's one workflow, .github/workflows/timber.yml,
+# which `timber init actions` writes from this policy, publishes each
+# landing of main and then follows it, by one step of timber's action
+# (`every-merge-and-each-deploy-runs-one-timber-workflow@9bd399a55c1e`).
 
 # staging-lib, the one component: a follower takes it from its git tag, so
 # a version is a name and a tag, with no output packed. Its paths are the
@@ -28,10 +30,10 @@ prefix = "v"
 [version]
 breaking_always_bump_major = false
 
-# main, the workflow identity of release.yml's publish job on main, which
-# signs each version's provenance and the policy's moves of its channels.
+# main, the workflow identity of timber.yml's one job on main, which signs
+# each version's provenance and the policy's moves of its channels.
 [signers.main]
-workflow = "https://github.com/boomdrivedev/staging-lib/.github/workflows/release.yml@refs/heads/main"
+workflow = "https://github.com/boomdrivedev/staging-lib/.github/workflows/timber.yml@refs/heads/main"
 kinds = ["provenance", "promotion"]
 
 # A version of staging-lib counts only with a provenance main signed.
