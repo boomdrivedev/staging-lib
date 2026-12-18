@@ -1,12 +1,9 @@
 # moon runs staging-lib's checks: the root, holding what spans the tree,
 # and staging-lib, the library under src/ that timber publishes
-# (CLAUDE.md, Checks). A branch's policy requires checks by tag
-# (.config/sluice.toml):
+# (CLAUDE.md, Checks). A branch's policy requires checks by tag, and
+# every branch requires both (.config/sluice.toml):
 #   check-static  each project's format, lint and typecheck tasks, which
-#                 run no test: the one tag that every branch of every
-#                 boomdrive kit requires (the user, 2026-12-03)
-# Each check is tagged with its layer too, which agents and people run by
-# hand and no gate requires:
+#                 run no test
 #   check-fast    the root's format, specs and open changes, and the
 #                 library's format, lint, typecheck and test
 # A task whose inputs are identical to a run that passed on this host, in

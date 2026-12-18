@@ -47,26 +47,27 @@ validated with `openspec validate --strict` and archived with
 Every tool runs through the shell, one command at a time:
 `devenv shell -- <command>`. moon runs the checks, tagged by layer
 (`.moon/workspace.yml`). `.config/sluice.toml` requires `#check-static`
-alone of main and every `bolt/*`, for the projects a candidate affects,
-in a sandbox that reaches nothing past the host: no test runs in a gate
-(the user, 2026-12-03). The layer `check-fast` is for agents and people
-to run by hand:
+and `#check-fast` of main and every `bolt/*`, for the projects a
+candidate affects, in a sandbox that reaches nothing past the host (the
+person, 2026-12-18: "Agents shouldn't be running by hand. They need to
+be part of the merge sluice gate and then they could run by hand using
+`sluice exec`"). No slow tier is in any gate (the user, 2026-12-03: "we
+do not want the slow tests running anywhere"):
 
 | tag | what | who requires it |
 |---|---|---|
 | `check-static` | the root's format (treefmt, with shellcheck on the shell scripts); the library's format (rustfmt), lint (clippy) and typecheck (cargo check) | main and `bolt/*` |
-| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive; the library's tests | no gate |
+| `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive; the library's tests | main and `bolt/*` |
 
 The projects are `root`, what spans the tree, and `staging-lib`, the
 library under `src/`, with the Rust that `.prototools` and
 `rust-toolchain.toml` pin. Each has a task per check, each tagged
 `check-fast`, and its format, lint and typecheck tagged `check-static`
-too. A `check-static` task runs with no network, from what the devenv
-shell fetched outside the gate: cargo runs `--offline` and `--locked`,
-and the crate has no dependency. `devenv shell -- moon
-run :#check-static` runs what the gate requires, `devenv shell -- moon
-run :#check-fast` the fast layer, and `sluice exec main -- moon run
-<project>:<task>` runs a task under sluice's bound on this host.
+too. Every task runs with no network, from what the devenv shell
+fetched outside the gate: cargo runs `--offline` and `--locked`, and the
+crate has no dependency. Run the gate's layers before a submit with
+`sluice exec main`, and one task with `sluice exec main -- moon run
+<project>:<task>`, under sluice's bound on this host.
 
 flume launches staging-lib's work (`.config/flume.toml`): plain git
 worktrees, OpenSpec changes, landed through sluice.

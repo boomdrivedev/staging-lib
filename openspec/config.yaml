@@ -26,11 +26,12 @@ context: |
   and treefmt for formatting. Every tool runs through the shell, one command
   at a time: devenv shell -- <command>. Each check is a moon task tagged
   with its layer; CLAUDE.md names the layers. sluice gates every merge
-  into a bolt and onto main on the tasks tagged check-static alone, each
-  project's format, lint and typecheck, for the projects a candidate
-  affects: no test runs in a gate, and the layer check-fast is run by
-  hand. The gate runs in a sandbox that reaches nothing past the host,
-  so no gated task installs or fetches anything. treefmt fails on a
+  into a bolt and onto main on the tasks tagged check-static, each
+  project's format, lint and typecheck, and those tagged check-fast, the
+  root's specs and open changes and the library's tests, for the
+  projects a candidate affects; an agent runs them with sluice exec. The
+  gate runs in a sandbox that reaches nothing past the host, so no gated
+  task installs or fetches anything. treefmt fails on a
   tracked file no formatter claims and no exclude names (treefmt.nix).
 
   Commits: stage by pathspec and commit the paths you wrote, git add
@@ -47,7 +48,7 @@ rules:
   tasks:
     - "Each task says what must be true and names the moon task that proves it, run as `devenv shell -- moon run <project>:<task>`. No task is a step done by hand, a deploy or work after the landing."
     - "A task that edits a spec names `moon run root:changes` as its check."
-    - "A task that adds a part with its own language or tooling, the library's source among them, adds it as a moon project of its own in .moon/workspace.yml, with its language declared and a task per check, format, lint, typecheck and test, each tagged check-fast, the format, lint and typecheck tagged check-static too, each declaring its inputs, /devenv.nix, /devenv.lock and /.prototools among them. A check-static task runs with no network, from what the devenv shell fetched outside the gate."
+    - "A task that adds a part with its own language or tooling, the library's source among them, adds it as a moon project of its own in .moon/workspace.yml, with its language declared and a task per check, format, lint, typecheck and test, each tagged check-fast, the format, lint and typecheck tagged check-static too, each declaring its inputs, /devenv.nix, /devenv.lock and /.prototools among them. Every gated task runs with no network, from what the devenv shell fetched outside the gate."
     - "A task that adds a tool pins its version in devenv.nix or .prototools, never a range, and runs it from there in every task."
     - "A task that adds a file type has treefmt.nix claim it with a formatter or name it in an exclude, with its reason, in the same task."
     - "The last task runs the checks of the moon projects the change touches, never the whole workspace, which sluice runs at the merge."
