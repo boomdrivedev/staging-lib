@@ -31,10 +31,16 @@ no longer holds changes there first, never worked around here.
 
 ## Specs
 
-`openspec/specs/` changes only through an OpenSpec change: a proposal,
-a delta spec, and tasks, validated with `openspec validate --strict`
-and archived with `openspec archive`, so the spec reconciles. This
-holds for a fix or a chore too. Never edit a spec file directly.
+A fix or a chore that changes what a spec states edits that spec's
+text in the same commit as the fix. It writes no OpenSpec change: no
+proposal, no design, no tasks and no archive. "It just seems ridiculous
+to write an OpenSpec change for what amounts to one tiny config version
+fix" (the user, 2026-12-18).
+
+An OpenSpec change stays the way a change, new behaviour designed as
+one, alters `openspec/specs/`: a proposal, a delta spec, and tasks,
+validated with `openspec validate --strict` and archived with
+`openspec archive`, so the spec reconciles.
 
 ## Checks
 
