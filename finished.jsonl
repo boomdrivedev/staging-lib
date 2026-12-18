@@ -1,0 +1,5 @@
+{"id":2,"state":"landed","worktree":"pull/1","subject":"bolt/staging-lib-is-the-test-publisher"}
+{"id":3,"state":"landed","worktree":"pull/2","subject":"fix/main--an-empty-name-is-greeted-without-a-gap"}
+{"id":4,"state":"landed","worktree":"pull/3","subject":"fix/main--a-breaking-change-keeps-the-major-version"}
+{"id":5,"state":"landed","worktree":"pull/4","subject":"chore/a-fix-edits-its-specs-text-in-the-same-commit"}
+{"id":7,"state":"landed","worktree":"pull/5","subject":"bolt/staging-lib-holds-only-the-pool-and-timber-workflows"}
