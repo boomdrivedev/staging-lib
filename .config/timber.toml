@@ -17,6 +17,17 @@ outputs = []
 paths = ["src/**"]
 prefix = "v"
 
+# staging-lib's bump: a feature bumps the minor version, timber's given,
+# and while staging-lib's major version is 0, a breaking change does too,
+# where timber's given rule would make staging-lib 1.0.0, which no one has
+# decided (`a-breaking-change-bumps-the-minor-version-while-the-major-is-0`,
+# `a-version-is-timbers-name-for-a-landing-and-beta-and-stable-share-it`).
+# timber bumps from the highest release tag a landing reaches, never from
+# a prerelease, and names timber's given first version, 0.1.0, where it
+# reaches none.
+[version]
+breaking_always_bump_major = false
+
 # main, the workflow identity of release.yml's publish job on main, which
 # signs each version's provenance and the policy's moves of its channels.
 [signers.main]
