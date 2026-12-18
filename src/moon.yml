@@ -4,8 +4,8 @@ $schema: 'https://moonrepo.dev/schemas/project.json'
 # (.config/timber.toml): one crate, its manifest, its lock and its Rust,
 # with the Rust that .prototools and rust-toolchain.toml pin. Each check is
 # one task, run from this folder, cargo reaching no network and changing
-# no lock (--offline, --locked), so a check-static task runs in the gate's
-# sandbox from what the devenv shell fetched outside it. The crate has no
+# no lock (--offline, --locked), so every task runs in the gate's sandbox
+# from what the devenv shell fetched outside it. The crate has no
 # dependency, so nothing is fetched at all. cargo builds under target/,
 # which git ignores and no input names.
 language: 'rust'
