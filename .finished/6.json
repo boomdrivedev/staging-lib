@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 6,
+  "branch": "bolt/staging-lib-holds-only-the-pool-and-timber-workflows",
+  "head": "b94ed3cf7064632c53b49debcaaa73f89ddeb66b",
+  "from": {
+    "agent": "chore/staging-lib-holds-only-the-pool-and-timber-workflows",
+    "worktree": "chore/staging-lib-holds-only-the-pool-and-timber-workflows",
+    "path": "/Users/chuck/.local/share/flume/places/a0e32b35aefd/chore--staging-lib-holds-only-the-pool-and-timber-workflows",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-18T23:48:55Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "cc9a810fdc00c026edb0b98582bb140a27d85ba3",
+    "on": "2e693687e91a2eaaf9f39404a356ce4be49973d5",
+    "submissions": [
+      6
+    ]
+  },
+  "result": "passed",
+  "landed_as": "4e75d511f9a7f539a5a53f4fdbc7b335117993d0",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 19000,
+  "span": "00-b76dde6b3e05fa4acd93923b4c1dc8f8-3ed66b236e3d6693-01"
+}

@@ -1,0 +1,18 @@
+{"schema":"sluice/log@1","at":"2026-12-18T23:48:55Z","event":"submitted","id":6,"head":"b94ed3cf7064632c53b49debcaaa73f89ddeb66b"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:48:56Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:48:58Z","event":"opened","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-18T23:48:58Z","event":"claimed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:48:58Z","event":"testing","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","submissions":[6],"place":"sluice/try/bolt/staging-lib-holds-only-the-pool-and-timber-workflows/1"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:13Z","event":"running","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"replayed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","task":"root:format","hash":"e7a648560b42f9b3aa14fc4d701027c41c825c682f96a27ed8a19e9b417ba8d7","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"replayed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","task":"staging-lib:format","hash":"fb415a445c3932e6c6e238428abc8f109d8e2e9d67a27065a757b0fedac99f12","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"replayed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","task":"staging-lib:lint","hash":"1841e813c48a9cb169c32ff7a480a20f9650b771c585196f79e032fad544c54f","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"replayed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","task":"staging-lib:typecheck","hash":"afd2d510883a0b61f06d639d1f9041f18220193785dca6a523a4ad9131039fe6","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"detail","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","detail":{"took_ms":54,"estimate_ms":838,"changed":["CLAUDE.md",".github/workflows/sluice-pr.yml",".moon/workspace.yml","openspec/config.yaml",".github/workflows/sluice.yml",".github/workflows/timber.yml",".config/sluice.toml",".github/workflows/release.yml","src/moon.yml",".config/timber.toml"]}}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"ended","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"result","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:16Z","event":"landing","ids":[6],"from":"2e693687e91a2eaaf9f39404a356ce4be49973d5","to":"4e75d511f9a7f539a5a53f4fdbc7b335117993d0"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:20Z","event":"released","place":"sluice/try/bolt/staging-lib-holds-only-the-pool-and-timber-workflows/1"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:20Z","event":"closed","combination":"cc9a810fdc00c026edb0b98582bb140a27d85ba3","run":0}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:23Z","event":"landed","ids":[6],"to":"4e75d511f9a7f539a5a53f4fdbc7b335117993d0"}
+{"schema":"sluice/log@1","at":"2026-12-18T23:49:25Z","event":"pending","id":6,"notification":"6:landed","why":"no session recorded"}

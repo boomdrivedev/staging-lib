@@ -1,0 +1,18 @@
+{
+  "schema": "sluice/branch@1",
+  "branch": "bolt/staging-lib-holds-only-the-pool-and-timber-workflows",
+  "log": "sluice/log@1",
+  "base": "4e75d511f9a7f539a5a53f4fdbc7b335117993d0",
+  "verified": false,
+  "window": 2,
+  "next_place": 2,
+  "next_candidate": 2,
+  "candidates": [],
+  "landing": null,
+  "release": [],
+  "outbox": [],
+  "lead": "deneb",
+  "landed": "4e75d511f9a7f539a5a53f4fdbc7b335117993d0",
+  "made_from": "main",
+  "kept": "2026-12-18T23:49:25Z"
+}
