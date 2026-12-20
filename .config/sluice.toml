@@ -31,7 +31,12 @@ ssh = "deneb ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHGx/Ip3yodP/Rg3DdMAjJXoYuBmMxT
 # is in any gate of a boomdrive kit: the user, 2026-12-03: "we do not want
 # the slow tests running anywhere".
 #
-# A bolt is gated as main is, and trusts the replays main trusts.
+# A bolt is gated as main is, and trusts the replays main trusts. Its
+# checks require each output task that main's require, so a bolt's version
+# carries the files a version of main carries
+# (`a-bolts-merge-builds-the-same-files-as-a-merge-into-main`): main
+# requires none, since no task builds a file and timber's one component
+# packs no output (.config/timber.toml, `outputs = []`).
 [branches."bolt/*"]
 required = ["#check-static", "#check-fast"]
 trust = ["sessions"]
@@ -65,12 +70,31 @@ linux-x64 = { os = "linux", arch = "x86_64" }
 # .github/workflows/sluice.yml on main signs its runs by its own identity,
 # and each run of a pull request's head that .github/workflows/sluice-pr.yml
 # makes (`sluice-runs-in-a-workflow-by-its-own-action@e0bc9dd12448`). No
-# branch's gate trusts forge, so no gate's run goes to the pool, and deneb
-# runs each.
+# branch's gate trusts forge, and [place] keeps every check on the hosts,
+# so no gate's run goes to the pool, and deneb runs each.
 [signers.forge]
 github = { workflow = ".github/workflows/sluice.yml", ref = "refs/heads/main" }
 
+# A pool names the setup of its machines, from sluice's list
+# (`a-pool-names-the-setup-of-its-machines`): proto, so the pool's machines
+# take their tools from .prototools' pins. No check of the gate builds a
+# Nix package, and [place] routes none to the pool, so the pool names
+# neither nix nor devenv
+# (`nix-is-installed-on-a-github-hosted-runner-only-to-build-nix-packages`).
 [pools.forge]
 github = { workflow = ".github/workflows/sluice.yml" }
 signer = "forge"
 runners = { linux-x64 = "ubuntu-24.04" }
+setup = "proto"
+
+# Where each check may run (`a-policy-lists-where-a-check-may-run`). The
+# person, 2026-12-20: "Cheap on the host; Linux and heavy tests on GitHub's
+# pool". Every check of the gate is cheap: the tasks tagged check-static,
+# each project's format, lint and typecheck, and those tagged check-fast,
+# which add the root's specs and open changes and the library's tests. So
+# each runs on the hosts. No branch requires a check on a Linux system, no
+# task is a heavy tier (a binary, an archive or an end-to-end test), and no
+# check builds a Nix package, so no check is placed on forge.
+[place]
+"#check-static" = ["hosts"]
+"#check-fast" = ["hosts"]
