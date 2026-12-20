@@ -29,7 +29,9 @@ ssh = "deneb ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHGx/Ip3yodP/Rg3DdMAjJXoYuBmMxT
 # gate and then they could run by hand using `sluice exec`". So an agent
 # runs the gate's layers before a submit with `sluice exec`. No slow tier
 # is in any gate of a boomdrive kit: the user, 2026-12-03: "we do not want
-# the slow tests running anywhere".
+# the slow tests running anywhere". Each gate lists them under require,
+# the gate's word in every tool's policy
+# (`every-tools-policy-spells-a-gate-with-require-policy-and-approvers`).
 #
 # A bolt is gated as main is, and trusts the replays main trusts. Its
 # checks require each output task that main's require, so a bolt's version
@@ -38,7 +40,7 @@ ssh = "deneb ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHGx/Ip3yodP/Rg3DdMAjJXoYuBmMxT
 # requires none, since no task builds a file and timber's one component
 # packs no output (.config/timber.toml, `outputs = []`).
 [branches."bolt/*"]
-required = ["#check-static", "#check-fast"]
+require = ["#check-static", "#check-fast"]
 trust = ["sessions"]
 parallel = 2
 batch = false
@@ -49,7 +51,7 @@ remote = "origin"
 # A replay counts on main only when a run deneb signed recorded a pass
 # for its key: the cache also holds what open shells ran.
 [branches.main]
-required = ["#check-static", "#check-fast"]
+require = ["#check-static", "#check-fast"]
 trust = ["sessions"]
 parallel = 2
 batch = false
