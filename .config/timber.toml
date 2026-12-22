@@ -1,48 +1,21 @@
-# timber's policy for staging-lib, staging's test publisher, read by
-# timber at a landed revision of main: the pair's settings of the design,
-# part 9 of design/research/2026-12-09-how-a-drive-shares-its-releases-with-another
-# in boomdrivedev/blueprints. timber's publish names, tags and records
-# each version of the library from this policy, and nothing of the tree or
-# its workflows does. timber's one workflow, .github/workflows/timber.yml,
-# which `timber init actions` writes from this policy, publishes each
-# landing of main and then follows it, by one step of timber's action
-# (`every-merge-and-each-deploy-runs-one-timber-workflow@9bd399a55c1e`).
-
-# staging-lib, the one component: a follower takes it from its git tag, so
-# a version is a name and a tag, with no output packed. Its paths are the
-# library's, every file of the crate under src/, so a landing of anything
-# else makes no version. The prefix is timber's given, `v`, and the first
-# version timber's given, 0.1.0.
+# A follower takes the library from its git tag, so a version packs no output.
 [[component]]
 name = "staging-lib"
 outputs = []
 paths = ["src/**"]
 prefix = "v"
 
-# staging-lib's bump: a feature bumps the minor version, timber's given,
-# and while staging-lib's major version is 0, a breaking change does too,
-# where timber's given rule would make staging-lib 1.0.0, which no one has
-# decided (`a-breaking-change-bumps-the-minor-version-while-the-major-is-0`,
-# `a-version-is-timbers-name-for-a-landing-and-beta-and-stable-share-it`).
-# timber bumps from the highest release tag a landing reaches, never from
-# a prerelease, and names timber's given first version, 0.1.0, where it
-# reaches none.
+# While the major version is 0, a breaking change bumps the minor version.
 [version]
 breaking_always_bump_major = false
 
-# main, the workflow identity of timber.yml's one job on main, which signs
-# each version's provenance and the policy's moves of its channels.
 [signers.main]
 workflow = "https://github.com/boomdrivedev/staging-lib/.github/workflows/timber.yml@refs/heads/main"
 kinds = ["provenance", "promotion"]
 
-# A version of staging-lib counts only with a provenance main signed.
 [acceptance]
 require = [{ kind = "provenance", signers = ["main"] }]
 
-# beta is timber's given, auto: each accepted publish moves it. stable is
-# manual and bound to beta, so it moves only to a version beta held, and
-# only on a member's yes.
 [channels.staging-lib.stable]
 policy = "manual"
 bound_to = "beta"

@@ -16,10 +16,8 @@ timber policy (`.config/timber.toml`) makes every file under `src/` the
 component `staging-lib`, and timber's one workflow
 (`.github/workflows/timber.yml`), which `timber init actions` writes
 from that policy, publishes each landing on main by one step of timber's
-action, signed as `main`, then follows it. sluice's pool,
-`.github/workflows/sluice.yml` and `sluice-pr.yml`, is the only other
-workflow; no workflow builds, tests or installs a tool of the family
-itself.
+action, signed as `main`, then follows it. It is the only workflow, and
+builds, tests or installs no tool of the family itself.
 
 ## The design
 
@@ -60,18 +58,18 @@ do not want the slow tests running anywhere"):
 
 | tag | what | who requires it |
 |---|---|---|
-| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts); the library's format (rustfmt), lint (clippy) and typecheck (cargo check) | main and `bolt/*` |
+| `check-static` | the root's format (treefmt, with shellcheck on the shell scripts) and the commits' messages (git-cliff, `cliff.toml`); the library's format (rustfmt), lint (clippy) and typecheck (cargo check) | main and `bolt/*` |
 | `check-fast` | all of `check-static`; the root's specs and open changes, each validated as it would archive; the library's tests | main and `bolt/*` |
 
 The projects are `root`, what spans the tree, and `staging-lib`, the
 library under `src/`, with the Rust that `.prototools` and
 `rust-toolchain.toml` pin. Each has a task per check, each tagged
-`check-fast`, and its format, lint and typecheck tagged `check-static`
-too. Every task runs with no network, from what the devenv shell
-fetched outside the gate: cargo runs `--offline` and `--locked`, and the
-crate has no dependency. Run the gate's layers before a submit with
-`sluice exec main`, and one task with `sluice exec main -- moon run
-<project>:<task>`, under sluice's bound on this host.
+`check-fast`, and its format, lint and typecheck, and `root:commits`,
+tagged `check-static` too. Every task runs with no network, from what
+the devenv shell fetched outside the gate: cargo runs `--offline` and
+`--locked`, and the crate has no dependency. Run the gate's layers
+before a submit with `sluice exec main`, and one task with `sluice exec
+main -- moon run <project>:<task>`, under sluice's bound on this host.
 
 flume launches staging-lib's work (`.config/flume.toml`): plain git
 worktrees, OpenSpec changes, landed through sluice.
@@ -80,5 +78,5 @@ worktrees, OpenSpec changes, landed through sluice.
 
 Stage by pathspec and commit the paths you wrote: `git add <paths>`,
 then `git commit -m "<subject>" -- <paths>`. Never `-a`, never `add .`.
-Conventional Commits subjects, scope the part of the tree touched; the
-commit-msg hook refuses any other.
+Conventional Commits subjects, scope the part of the tree touched:
+`root:commits` refuses any other in the gate.
