@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 7,
+  "branch": "main",
+  "head": "4e75d511f9a7f539a5a53f4fdbc7b335117993d0",
+  "from": {
+    "agent": "bolt/staging-lib-holds-only-the-pool-and-timber-workflows",
+    "worktree": "pull/5",
+    "head": "bolt/staging-lib-holds-only-the-pool-and-timber-workflows"
+  },
+  "submitted": "2026-12-18T23:51:27Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "e156363db58470dc33d299520a76e964ced7d67f",
+    "on": "2e693687e91a2eaaf9f39404a356ce4be49973d5",
+    "submissions": [
+      7
+    ]
+  },
+  "result": "passed",
+  "landed_as": "01dc0c2f6d9233ac66201bba3393b06b6bdc067c",
+  "subject": "bolt/staging-lib-holds-only-the-pool-and-timber-workflows",
+  "under_test_ms": 21000,
+  "span": "00-3dd9b7255b813a767330c1833f402ad3-495e19ea33e8b4f1-01"
+}

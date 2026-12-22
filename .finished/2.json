@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 2,
+  "branch": "main",
+  "head": "b467ef3cd0ca3cd4828c1294d9b1de7997f3095e",
+  "from": {
+    "agent": "bolt/staging-lib-is-the-test-publisher",
+    "worktree": "pull/1",
+    "head": "bolt/staging-lib-is-the-test-publisher"
+  },
+  "submitted": "2026-12-15T12:02:58Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "f7782646f6560f244b211445bd7052d96c7061b6",
+    "on": "00a469bf5915275cd5eff088dcfa7738550cc42d",
+    "submissions": [
+      2
+    ]
+  },
+  "result": "passed",
+  "landed_as": "b47fd2a4f1989593c1ddbd925e3f2c27a797d93f",
+  "subject": "bolt/staging-lib-is-the-test-publisher",
+  "under_test_ms": 18000,
+  "span": "00-ce4355279a73b7bf5647b8f3f56ddaf1-b1cb4f09ad860e52-01"
+}

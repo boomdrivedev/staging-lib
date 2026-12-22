@@ -1,0 +1,28 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 10,
+  "branch": "main",
+  "head": "1bd4ee0abfe88c60a883f621d075e8328dd3d5e2",
+  "from": {
+    "agent": "bolt/staging-libs-tree-holds-no-dead-tooling",
+    "worktree": "pull/7",
+    "head": "bolt/staging-libs-tree-holds-no-dead-tooling"
+  },
+  "submitted": "2026-12-22T08:51:46Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "3dbc00ca0990f3750017af419b151c9b89196cc7",
+    "on": "173cfab573228b64a46082e5717cd5b45493450c",
+    "submissions": [
+      10
+    ]
+  },
+  "result": "passed",
+  "landed_as": "9eb9ef59467d9c9a2bbb69278ae52ffb64b5a43a",
+  "subject": "bolt/staging-libs-tree-holds-no-dead-tooling",
+  "under_test_ms": 20000,
+  "span": "00-f1aa2f47ee1f3538321758ba324c92bb-f08acdd3cffd5b3b-01"
+}
