@@ -1,10 +1,16 @@
 $schema: 'https://moonrepo.dev/schemas/project.json'
 
 tasks:
-  # moon walks these globs on disk, not through git, so each entry of .gitignore
-  # is negated here.
+  # treefmt --ci writes each file it would format, so it runs in a copy of the
+  # tracked files, and this task writes no file of the checkout: it prints what
+  # treefmt would change. moon walks these globs on disk, not through git, so
+  # each entry of .gitignore is negated here.
   format:
-    command: 'treefmt --ci'
+    script: |
+      copy=$(mktemp -d)
+      trap 'rm -rf "$copy"' EXIT
+      git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy"
+      (cd "$copy" && treefmt --ci) || { GIT_OPTIONAL_LOCKS=0 git --no-pager --work-tree="$copy" diff; exit 1; }
     inputs:
       - '/**/*'
       - '!/**/.devenv/**'
@@ -20,12 +26,12 @@ tasks:
       - '/devenv.lock'
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true}
-  specs:
-    command: 'openspec validate --specs --strict --no-interactive'
-    env: {OPENSPEC_TELEMETRY: '0', OPENSPEC_NO_UPDATE_CHECK: '1'}
-    inputs: ['/openspec/specs/**/*', '/openspec/config.yaml', '/devenv.nix', '/devenv.lock']
-    tags: [check-fast]
-    options: {runFromWorkspaceRoot: true}
+  # The specs and each open change, by plugin-openspec's program, with the
+  # openspec that devenv.nix pins.
+  openspec:
+    command: 'check-openspec'
+    inputs: ['openspec/**/*', 'devenv.nix', 'devenv.yaml', 'devenv.lock']
+    tags: [check-openspec]
   # Each commit since the last v* tag, under cliff.toml's require_conventional.
   # Reads the history, which is no input, so it never replays.
   commits:
@@ -33,8 +39,3 @@ tasks:
     inputs: ['/cliff.toml', '/devenv.nix', '/devenv.lock']
     tags: [check-fast, check-static]
     options: {runFromWorkspaceRoot: true, cache: false}
-  changes:
-    command: 'sh check-changes.sh'
-    inputs: ['/openspec/changes/**/*', '!/openspec/changes/archive/**/*', '/openspec/specs/**/*', '/openspec/config.yaml', '/check-changes.sh', '/devenv.nix', '/devenv.lock']
-    tags: [check-fast]
-    options: {runFromWorkspaceRoot: true}
