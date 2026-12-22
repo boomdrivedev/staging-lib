@@ -1,0 +1,29 @@
+{
+  "schema": "sluice/submission@1",
+  "id": 9,
+  "branch": "bolt/staging-libs-tree-holds-no-dead-tooling",
+  "head": "adfe157ea1c4875a025dca23df5b48bc230924bf",
+  "from": {
+    "agent": "chore/staging-lib-drops-hooks-config-scripts-and-copied-skills",
+    "worktree": "chore/staging-lib-drops-hooks-config-scripts-and-copied-skills",
+    "path": "/Users/chuck/.local/share/flume/places/a0e32b35aefd/chore--staging-lib-drops-hooks-config-scripts-and-copied-skills",
+    "host": "deneb"
+  },
+  "submitted": "2026-12-22T08:35:24Z",
+  "after": [],
+  "priority": 0,
+  "attempt": 1,
+  "state": "landed",
+  "tested": {
+    "combination": "aa64218c8f77ce039b7bf0c2221c60e66fdc2111",
+    "on": "173cfab573228b64a46082e5717cd5b45493450c",
+    "submissions": [
+      9
+    ]
+  },
+  "result": "passed",
+  "landed_as": "1bd4ee0abfe88c60a883f621d075e8328dd3d5e2",
+  "drive": "32eaa027-ca86-8bc8-aaa8-f77481c0a7c1",
+  "under_test_ms": 213000,
+  "span": "00-f8fd96872f7e54d116d920c3b1b67cff-0498df3e216a75c6-01"
+}

@@ -1,0 +1,23 @@
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:24Z","event":"submitted","id":9,"head":"adfe157ea1c4875a025dca23df5b48bc230924bf"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:26Z","event":"took","by":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:30Z","event":"opened","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:35:30Z","event":"testing","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","submissions":[9],"place":""}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:28Z","event":"claimed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:28Z","event":"testing","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","submissions":[9],"place":"sluice/try/bolt/staging-libs-tree-holds-no-dead-tooling/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:38:58Z","event":"running","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"root:changes","hash":"f169d668994de273cca5d790714cc3beb595aaf007cf0f1a4d15b38c38678a19","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"ran","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"root:commits","hash":"247bd29de2303ca2889c13bec25d3b6325ca1dbfaa75b82af300779c5666878d","outcome":"pass","host":"deneb"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"root:format","hash":"2fd323bef509ad4d2cbb4c89f4855e6a6817f2fe2410568a1ac04d5a77278304","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"root:specs","hash":"5d1fe15e23bf32f115db2cb136a69f5f2ff6ed519a5711f73e7b70b0df9bd2e3","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"staging-lib:format","hash":"fa77ebf0d26bbb71a81583998377e956c60c0ad311d664c185fda79bbc7f3793","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"staging-lib:lint","hash":"30c3080fb50cc284827f4f47537b00e4743145fb18569d9bb736b56ee6b5a3da","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"staging-lib:test","hash":"e261a6b711c8304942752d7509438f56846778a6580b7f1e17ca5a49782ba066","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"replayed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","task":"staging-lib:typecheck","hash":"0aa312305ab69a9c89bc762391d36bb7d66c60c81ceea7e83aa2bd984515ae44","outcome":"pass"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"detail","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","detail":{"took_ms":52,"estimate_ms":1256,"changed":["devenv.nix",".moon/workspace.yml","cliff.toml",".github/workflows/sluice.yml",".github/workflows/timber.yml",".versionrc",".config/flume.toml",".moon/toolchains.yml","src/moon.yml",".config/kit.toml",".config/timber.toml","CLAUDE.md","openspec/config.yaml",".github/workflows/sluice-pr.yml","devenv.lock","moon.yml",".config/sluice.toml","devenv.yaml","treefmt.nix"]}}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"ended","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"result","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","result":"passed"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:02Z","event":"landing","ids":[9],"from":"173cfab573228b64a46082e5717cd5b45493450c","to":"1bd4ee0abfe88c60a883f621d075e8328dd3d5e2"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:07Z","event":"released","place":"sluice/try/bolt/staging-libs-tree-holds-no-dead-tooling/1"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:07Z","event":"closed","combination":"aa64218c8f77ce039b7bf0c2221c60e66fdc2111","run":0}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:11Z","event":"landed","ids":[9],"to":"1bd4ee0abfe88c60a883f621d075e8328dd3d5e2"}
+{"schema":"sluice/log@1","at":"2026-12-22T08:39:13Z","event":"pending","id":9,"notification":"9:landed","why":"no session recorded"}
