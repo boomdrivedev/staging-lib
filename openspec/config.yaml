@@ -9,9 +9,8 @@ context: |
   library: one Rust crate under src/, the moon project staging-lib,
   which timber publishes as the component staging-lib
   (.config/timber.toml) from timber's one workflow
-  (.github/workflows/timber.yml), which timber init actions writes.
-  sluice's pool, .github/workflows/sluice.yml and sluice-pr.yml, is the
-  only other workflow.
+  (.github/workflows/timber.yml), which timber init actions writes and
+  which is the only workflow.
 
   The design is part 9 of
   design/research/2026-12-09-how-a-drive-shares-its-releases-with-another.html
@@ -29,9 +28,10 @@ context: |
   at a time: devenv shell -- <command>. Each check is a moon task tagged
   with its layer; CLAUDE.md names the layers. sluice gates every merge
   into a bolt and onto main on the tasks tagged check-static, each
-  project's format, lint and typecheck, and those tagged check-fast, the
-  root's specs and open changes and the library's tests, for the
-  projects a candidate affects; an agent runs them with sluice exec. The
+  project's format, lint and typecheck and the commits' messages, and
+  those tagged check-fast, the root's specs and open changes and the
+  library's tests, for the projects a candidate affects; an agent runs
+  them with sluice exec. The
   gate runs in a sandbox that reaches nothing past the host, so no gated
   task installs or fetches anything. treefmt fails on a
   tracked file no formatter claims and no exclude names (treefmt.nix).
@@ -39,7 +39,7 @@ context: |
   Commits: stage by pathspec and commit the paths you wrote, git add
   <paths>, then git commit -m "<subject>" -- <paths>; never -a, never
   add . Conventional Commits subjects, scoped to the part of the tree
-  touched; the commit-msg hook refuses any other.
+  touched; root:commits, which the gate runs, refuses any other.
 
 rules:
   specs:

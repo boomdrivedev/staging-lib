@@ -1,15 +1,5 @@
-# moon runs staging-lib's checks: the root, holding what spans the tree,
-# and staging-lib, the library under src/ that timber publishes
-# (CLAUDE.md, Checks). A branch's policy requires checks by tag, and
-# every branch requires both (.config/sluice.toml):
-#   check-static  each project's format, lint and typecheck tasks, which
-#                 run no test
-#   check-fast    the root's format, specs and open changes, and the
-#                 library's format, lint, typecheck and test
-# A task whose inputs are identical to a run that passed on this host, in
-# any worktree, replays from .moon/cache/outputs (a link into the git
-# common dir, made by devenv.nix) instead of running again, so every
-# task's inputs name everything it reads from the tree.
+# A task's result replays in every worktree on this host whose inputs are the
+# same, so each task's inputs name everything it reads from the tree.
 $schema: 'https://moonrepo.dev/schemas/workspace.json'
 
 projects:
