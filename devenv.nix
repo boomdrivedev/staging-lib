@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   lib,
   ...
@@ -80,6 +81,7 @@ in
     pkgs.rustup
     proto
     openspec
+    inputs.plugin-openspec.packages.${pkgs.stdenv.hostPlatform.system}.check-openspec
   ];
 
   # moon's task archives are shared by every worktree; the rest of .moon/cache
